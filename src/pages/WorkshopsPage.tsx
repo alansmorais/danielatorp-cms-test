@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ContactSection } from '../components/ContactSection';
-import { WORKSHOPS_DATA } from '../data/workshopsData';
+import { useCmsWorkshops } from '../services/cmsWorkshops';
 import { getAssetUrl } from '../services/assets';
 
 interface WorkshopsPageProps {
@@ -10,9 +10,10 @@ interface WorkshopsPageProps {
 }
 
 export const WorkshopsPage: React.FC<WorkshopsPageProps> = ({
-  onOpenDateModal,
   onOpenPrivacyModal,
 }) => {
+  const { workshops, brand, loading } = useCmsWorkshops();
+
   return (
     <div>
       {/* PAGE HERO */}
@@ -26,7 +27,7 @@ export const WorkshopsPage: React.FC<WorkshopsPageProps> = ({
 
         <div className="relative z-10 max-w-[720px] mx-auto">
           <span className="text-xs font-semibold uppercase tracking-wider text-[#ee5a7a] mb-2 block">
-            Katalog
+            Katalog · {brand}
           </span>
           <h1 className="text-3xl sm:text-4xl font-light text-neutral-900 mb-4 tracking-tight">
             Våre workshops
@@ -40,49 +41,68 @@ export const WorkshopsPage: React.FC<WorkshopsPageProps> = ({
       {/* CATALOG SECTION */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-[1140px] mx-auto">
-          {/* Cards Grid with all 9 Workshops */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
-            {WORKSHOPS_DATA.map((w) => (
-              <article
-                key={w.id}
-                className="bg-[#fafafa] rounded-lg border border-neutral-200/70 overflow-hidden flex flex-col justify-between hover:-translate-y-1 hover:shadow-lg transition-all duration-200 group"
-              >
-                <div>
-                  <Link to={`/workshops/${w.slug}`} className="block relative h-52 overflow-hidden bg-neutral-100">
-                    <img
-                      src={w.cardImage}
-                      alt={w.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-xs text-[10px] font-medium uppercase px-2.5 py-1 rounded text-[#ee5a7a]">
-                      {w.tag}
+          {loading && workshops.length === 0 ? (
+            <p className="text-center text-sm text-neutral-500 py-12">Laster workshops fra CMS...</p>
+          ) : workshops.length === 0 ? (
+            <p className="text-center text-sm text-neutral-500 py-12">
+              Ingen publiserte workshops funnet for {brand} ennå.
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
+              {workshops.map((w) => (
+                <article
+                  key={w.id}
+                  className="bg-[#fafafa] rounded-lg border border-neutral-200/70 overflow-hidden flex flex-col justify-between hover:-translate-y-1 hover:shadow-lg transition-all duration-200 group"
+                >
+                  <div>
+                    <Link to={`/workshops/${w.slug}`} className="block relative h-52 overflow-hidden bg-neutral-100">
+                      <img
+                        src={w.cardImage}
+                        alt={w.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                        <span className="bg-white/90 backdrop-blur-xs text-[10px] font-medium uppercase px-2.5 py-1 rounded text-[#ee5a7a]">
+                          {w.tag}
+                        </span>
+                        {w.source === 'cms' && (
+                          <span className="bg-[#2ecc71]/90 text-white text-[10px] font-medium uppercase px-2 py-1 rounded">
+                            CMS Live
+                          </span>
+                        )}
+                      </div>
+                    </Link>
+
+                    <div className="p-6">
+                      {w.date && (
+                        <div className="text-xs font-medium text-[#ee5a7a] mb-1.5">
+                          📅 {w.date}
+                        </div>
+                      )}
+                      <h3 className="text-lg font-light text-neutral-900 mb-2 group-hover:text-[#ee5a7a] transition-colors leading-snug">
+                        <Link to={`/workshops/${w.slug}`}>{w.title}</Link>
+                      </h3>
+                      <p className="text-xs text-neutral-500 leading-relaxed mb-4">
+                        {w.shortDescription}
+                      </p>
                     </div>
-                  </Link>
-
-                  <div className="p-6">
-                    <h3 className="text-lg font-light text-neutral-900 mb-2 group-hover:text-[#ee5a7a] transition-colors leading-snug">
-                      <Link to={`/workshops/${w.slug}`}>{w.title}</Link>
-                    </h3>
-                    <p className="text-xs text-neutral-500 leading-relaxed mb-4">
-                      {w.shortDescription}
-                    </p>
                   </div>
-                </div>
 
-                <div className="p-6 pt-0 flex items-center justify-between border-t border-neutral-100">
-                  <div className="text-xs text-neutral-700 font-medium">
-                    {w.priceNOK ? w.priceNOK.split('|')[0].trim() : w.priceCZK}
+                  <div className="p-6 pt-0 flex items-center justify-between border-t border-neutral-100">
+                    <div className="text-xs text-neutral-700 font-medium">
+                      {w.priceNOK ? w.priceNOK.split('|')[0].trim() : w.priceCZK}
+                    </div>
+                    <Link
+                      to={`/workshops/${w.slug}`}
+                      className="btn-primary-outline text-xs py-1.5 px-4"
+                    >
+                      Workshopdetaljer
+                    </Link>
                   </div>
-                  <Link
-                    to={`/workshops/${w.slug}`}
-                    className="btn-primary-outline text-xs py-1.5 px-4"
-                  >
-                    Workshopdetaljer
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

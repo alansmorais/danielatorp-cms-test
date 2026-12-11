@@ -1,0 +1,300 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-11T05:54:41.785Z",
+  "NO": [
+    {
+      "text": "12.–13.06.2027 - TEST: Sommerens Intimitetshelg i Oslo (3 400 NOK)",
+      "url": "/workshops/test-sommer-intimitet-oslo",
+      "slug": "test-sommer-intimitet-oslo",
+      "title": "TEST: Sommerens Intimitetshelg i Oslo",
+      "date": "12.–13.06.2027",
+      "price": "3 400 NOK",
+      "location": "Prindsen Yoga & Terapi, Storgata 36C, Oslo",
+      "imageUrl": "/images/feminine-essence.jpg"
+    }
+  ],
+  "CZ": [
+    {
+      "text": "19.–20.06.2027 - TEST: Letní víkend intimity a vědomého doteku (4 900 Kč)",
+      "url": "/workshops/test-letni-vikend-intimity-praha",
+      "slug": "test-letni-vikend-intimity-praha",
+      "title": "TEST: Letní víkend intimity a vědomého doteku",
+      "date": "19.–20.06.2027",
+      "price": "4 900 Kč",
+      "location": "Centrum Přítomnost, Praha",
+      "imageUrl": "/images/feminine-essence.jpg"
+    }
+  ],
+  "EN": [
+    {
+      "text": "26.–27.06.2027 - TEST: Summer Intimacy & Embodiment Weekend (3 400 NOK)",
+      "url": "/workshops/test-summer-intimacy-retreat-oslo",
+      "slug": "test-summer-intimacy-retreat-oslo",
+      "title": "TEST: Summer Intimacy & Embodiment Weekend",
+      "date": "26.–27.06.2027",
+      "price": "3 400 NOK",
+      "location": "Prindsen Yoga & Terapi, Storgata 36C, Oslo",
+      "imageUrl": "/images/feminine-essence.jpg"
+    }
+  ],
+  "SHE": [
+    {
+      "text": "03.07.2027 - TEST: SHE Sanctuary Embodiment Circle (1 250 NOK)",
+      "url": "/workshops/test-she-sanctuary-embodiment-circle",
+      "slug": "test-she-sanctuary-embodiment-circle",
+      "title": "TEST: SHE Sanctuary Embodiment Circle",
+      "date": "03.07.2027",
+      "price": "1 250 NOK",
+      "location": "SHE Academy Sanctuary, Oslo",
+      "imageUrl": "/images/feminine-essence.jpg"
+    }
+  ],
+  "workshops": {
+    "NO": [
+      {
+        "rowIndex": 2,
+        "id": "test-sommer-intimitet-oslo",
+        "brand": "NO",
+        "status": "published",
+        "showInDates": true,
+        "slug": "test-sommer-intimitet-oslo",
+        "title": "TEST: Sommerens Intimitetshelg i Oslo",
+        "tag": "Helgeworkshop · CMS Test",
+        "subtitle": "En dyp og trygg helg for nærhet, kroppsbevissthet og livsglede",
+        "date": "12.–13.06.2027",
+        "timing": "Lørdag 10:00–18:00 · Søndag 10:00–16:00",
+        "location": "Prindsen Yoga & Terapi, Storgata 36C, Oslo",
+        "price": "3 400 NOK",
+        "priceNote": "50 % depositum ved påmelding via Vipps #970088. Restbeløp betales 14 dager før kursstart.",
+        "shortDescription": "En test-workshop opprettet i Workshop Database v2 som viser hvordan alle detaljer synkroniseres automatisk til nettsiden.",
+        "fullDescription": [
+          "Velkommen til en trygg og inspirerende helgeworkshop der vi utforsker pust, tilstedeværelse og grensesetting i et rolig tempo.",
+          "Workshopen er fullstendig synkronisert fra Google Sheets CMS, slik at endringer i tittel, dato, pris, program eller bilder oppdateres automatisk på nettsiden."
+        ],
+        "quote": "Når vi gir rom for trygghet og ærlig kommunikasjon, åpner kroppen seg naturlig for mer glede og nærhet.",
+        "bulletsTitle": "Hva du lærer på workshopen:",
+        "bullets": [
+          "Pusteteknikker for ro og tilstedeværelse i kroppen",
+          "Tydelig kommunikasjon rundt grenser og ønsker",
+          "Kroppsbaserte øvelser som styrker kontakt og vitalitet",
+          "Praktiske verktøy du kan ta med inn i hverdagen"
+        ],
+        "targetAudience": [
+          "Kvinner og menn som ønsker dypere kontakt med egen kropp",
+          "Par som vil styrke nærhet og kommunikasjon",
+          "Ingen forkunnskaper er nødvendig"
+        ],
+        "whatToBring": [
+          "Behagelige klær du kan bevege deg i",
+          "Vannflaske og notatbok",
+          "Eget pledd eller sjal"
+        ],
+        "catering": "Te, kaffe, frukt og lett snacks er inkludert begge dager.",
+        "hosts": "Daniela Torp – over 20 års erfaring innen somatisk arbeid, intimitet og relasjoner.",
+        "daysProgram": [
+          {
+            "title": "Dag 1 – Trygghet & Pust",
+            "desc": "Vi lander i rommet, utforsker grenser og bygger kroppslig tilstedeværelse."
+          },
+          {
+            "title": "Dag 2 – Kontakt & Integrasjon",
+            "desc": "Vi fordyper øvelsene og integrerer verktøy for hverdagen."
+          }
+        ],
+        "testimonials": [
+          {
+            "quote": "En utrolig varm og trygg opplevelse som ga meg helt ny ro i egen kropp.",
+            "author": "Testdeltaker, Oslo"
+          }
+        ],
+        "imageUrl": "/images/feminine-essence.jpg",
+        "heroImageUrl": "/images/web-1920---workshop.jpg",
+        "pageUrl": "",
+        "registrationUrl": "",
+        "updatedAt": "2026-12-10T21:49:00Z"
+      }
+    ],
+    "CZ": [
+      {
+        "rowIndex": 3,
+        "id": "test-letni-vikend-intimity-praha",
+        "brand": "CZ",
+        "status": "published",
+        "showInDates": true,
+        "slug": "test-letni-vikend-intimity-praha",
+        "title": "TEST: Letní víkend intimity a vědomého doteku",
+        "tag": "Víkendový workshop · CMS Test",
+        "subtitle": "Bezpečný prostor pro tělo, dech a hlubší blízkost",
+        "date": "19.–20.06.2027",
+        "timing": "Sobota 10:00–18:00 · Neděle 10:00–16:00",
+        "location": "Centrum Přítomnost, Praha",
+        "price": "4 900 Kč",
+        "priceNote": "Rezervace místa po uhrazení zálohy 50 %.",
+        "shortDescription": "Testovací workshop z Workshop Database v2 pro ověření automatické synchronizace na český web.",
+        "fullDescription": [
+          "Víkendové setkání zaměřené na vědomý dotek, hranice a práci s dechem v bezpečném a respektujícím prostředí.",
+          "Veškeré detaily tohoto workshopu se načítají automaticky z centrálního CMS."
+        ],
+        "quote": "Skutečná blízkost začíná v okamžiku, kdy se cítíme v bezpečí sami se sebou.",
+        "bulletsTitle": "Co si z workshopu odnesete:",
+        "bullets": [
+          "Praktické dechové techniky pro uvolnění napětí",
+          "Jistotu v komunikaci svých hranic a přání",
+          "Hlubší vnímání vlastního těla a vitality"
+        ],
+        "targetAudience": [
+          "Jednotlivci i páry hledající větší autenticitu",
+          "Není nutná žádná předchozí zkušenost"
+        ],
+        "whatToBring": [
+          "Pohodlné oblečení",
+          "Láhev na vodu a zápisník"
+        ],
+        "catering": "Čaj, káva a drobné občerstvení zajištěno po oba dny.",
+        "hosts": "Daniela Torp – lektorka somatické práce a intimity s více než 20letou praxí.",
+        "daysProgram": [
+          {
+            "title": "Den 1 – Bezpečí a hranice",
+            "desc": "Úvodní naladění, dech a vědomá práce s hranicemi."
+          },
+          {
+            "title": "Den 2 – Blízkost a integrace",
+            "desc": "Prohloubení praxe a přenos do běžného života."
+          }
+        ],
+        "testimonials": [
+          {
+            "quote": "Nádherně vedený víkend s obrovským respektem a laskavostí.",
+            "author": "Testovací účastnice, Praha"
+          }
+        ],
+        "imageUrl": "/images/feminine-essence.jpg",
+        "heroImageUrl": "/images/web-1920---workshop.jpg",
+        "pageUrl": "",
+        "registrationUrl": "",
+        "updatedAt": "2026-12-10T21:49:00Z"
+      }
+    ],
+    "EN": [
+      {
+        "rowIndex": 4,
+        "id": "test-summer-intimacy-retreat-oslo",
+        "brand": "EN",
+        "status": "published",
+        "showInDates": true,
+        "slug": "test-summer-intimacy-retreat-oslo",
+        "title": "TEST: Summer Intimacy & Embodiment Weekend",
+        "tag": "Weekend Workshop · CMS Test",
+        "subtitle": "A grounded, trauma-informed weekend for presence, boundaries, and vitality",
+        "date": "26.–27.06.2027",
+        "timing": "Saturday 10:00–18:00 · Sunday 10:00–16:00",
+        "location": "Prindsen Yoga & Terapi, Storgata 36C, Oslo",
+        "price": "3 400 NOK",
+        "priceNote": "50% deposit secures your spot. Balance due 14 days prior.",
+        "shortDescription": "Test workshop stored in Workshop Database v2 to verify automatic publishing across the English website.",
+        "fullDescription": [
+          "Join us for an intimate, grounded weekend exploring breathwork, nervous-system safety, and authentic connection.",
+          "All fields on this page are synced automatically from the unified Google Sheets CMS."
+        ],
+        "quote": "When safety and curiosity meet, the body remembers how to soften and come alive.",
+        "bulletsTitle": "What you will learn:",
+        "bullets": [
+          "Somatic breathwork for regulation and vitality",
+          "Clear, compassionate boundary communication",
+          "Embodied practices for deeper intimacy and trust"
+        ],
+        "targetAudience": [
+          "Individuals and couples seeking deeper embodied connection",
+          "No prior experience required"
+        ],
+        "whatToBring": [
+          "Comfortable clothes for movement",
+          "Water bottle and journal"
+        ],
+        "catering": "Herbal tea, coffee, fruit, and light snacks included.",
+        "hosts": "Daniela Torp – 20+ years guiding somatic intimacy, bodywork, and trauma-informed workshops.",
+        "daysProgram": [
+          {
+            "title": "Day 1 – Safety & Breath",
+            "desc": "Grounding practices, nervous system awareness, and boundaries."
+          },
+          {
+            "title": "Day 2 – Connection & Integration",
+            "desc": "Deepening presence and practical tools for daily life."
+          }
+        ],
+        "testimonials": [
+          {
+            "quote": "Deeply respectful, transformative, and practical from the very first hour.",
+            "author": "Test Participant, Oslo"
+          }
+        ],
+        "imageUrl": "/images/feminine-essence.jpg",
+        "heroImageUrl": "/images/web-1920---workshop.jpg",
+        "pageUrl": "",
+        "registrationUrl": "",
+        "updatedAt": "2026-12-10T21:49:00Z"
+      }
+    ],
+    "SHE": [
+      {
+        "rowIndex": 5,
+        "id": "test-she-sanctuary-embodiment-circle",
+        "brand": "SHE",
+        "status": "published",
+        "showInDates": true,
+        "slug": "test-she-sanctuary-embodiment-circle",
+        "title": "TEST: SHE Sanctuary Embodiment Circle",
+        "tag": "SHE Academy · CMS Test",
+        "subtitle": "An intimate evening sanctuary for sexuality, health, and feminine embodiment",
+        "date": "03.07.2027",
+        "timing": "17:30–21:00",
+        "location": "SHE Academy Sanctuary, Oslo",
+        "price": "1 250 NOK",
+        "priceNote": "Limited to 14 participants. Registration confirmed upon booking.",
+        "shortDescription": "Test workshop from Workshop Database v2 demonstrating automatic sync for SHE Academy.",
+        "fullDescription": [
+          "Step into the SHE Sanctuary for an evening of guided breath, somatic awareness, and honest sisterhood.",
+          "Managed directly through the unified multi-brand CMS dashboard."
+        ],
+        "quote": "Your body is not a problem to fix — it is a sanctuary to listen to.",
+        "bulletsTitle": "Evening highlights:",
+        "bullets": [
+          "Guided nervous-system unwinding and breathwork",
+          "Pelvic awareness and vitality practices",
+          "Safe, confidential sharing circle"
+        ],
+        "targetAudience": [
+          "Women seeking grounded community and somatic restoration"
+        ],
+        "whatToBring": [
+          "Soft, comfortable clothing",
+          "Warm socks and a water bottle"
+        ],
+        "catering": "Organic herbal infusions and nourishing snacks provided.",
+        "hosts": "Daniela Torp & SHE Academy Practitioners",
+        "daysProgram": [
+          {
+            "title": "Opening Circle",
+            "desc": "Arrival, breath, and intention setting."
+          },
+          {
+            "title": "Somatic Practice",
+            "desc": "Guided embodiment and vitality exercises."
+          }
+        ],
+        "testimonials": [
+          {
+            "quote": "I left feeling grounded, radiant, and deeply seen.",
+            "author": "SHE Sanctuary Member"
+          }
+        ],
+        "imageUrl": "/images/feminine-essence.jpg",
+        "heroImageUrl": "/images/web-1920---workshop.jpg",
+        "pageUrl": "",
+        "registrationUrl": "",
+        "updatedAt": "2026-12-10T21:49:00Z"
+      }
+    ]
+  }
+}
