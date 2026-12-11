@@ -29,6 +29,7 @@ export interface Workshop {
   levels?: { title: string; desc: string }[];
   targetAudience?: string[];
   daysProgram?: { title: string; desc: string }[];
+  date?: string;
   location: string;
   timing: string;
   whatToBring?: string[];
@@ -44,6 +45,11 @@ export interface Workshop {
     description: string[];
     image: string;
   };
+  brand?: 'NO' | 'CZ' | 'EN' | 'SHE';
+  pageUrl?: string;
+  registrationUrl?: string;
+  showInDates?: boolean;
+  source?: 'static' | 'cms';
 }
 
 export interface Pillar {

@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { DynamicDatesBanner } from '../components/DynamicDatesBanner';
 import { ContactSection } from '../components/ContactSection';
 import { PILLARS_DATA } from '../data/pillarsData';
-import { WORKSHOPS_DATA } from '../data/workshopsData';
+import { useCmsWorkshops } from '../services/cmsWorkshops';
 import { DEFAULT_HOMEPAGE_CONTENT, loadHomepageContent } from '../services/content';
 import { getAssetUrl } from '../services/assets';
 
@@ -14,10 +14,10 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({
-  onOpenDateModal,
   onOpenPrivacyModal,
 }) => {
   const navigate = useNavigate();
+  const { workshops } = useCmsWorkshops();
   const [content, setContent] = useState(DEFAULT_HOMEPAGE_CONTENT);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -48,7 +48,7 @@ export const HomePage: React.FC<HomePageProps> = ({
     };
   }, []);
 
-  const featuredWorkshops = WORKSHOPS_DATA.slice(0, 3);
+  const featuredWorkshops = workshops.slice(0, 3);
   const openUpcomingWorkshop = (dateText: string, url?: string) => {
     const normalized = dateText
       .normalize('NFD')
@@ -111,7 +111,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       return;
     }
 
-    const workshop = WORKSHOPS_DATA.find((item) => {
+    const workshop = workshops.find((item) => {
       const title = item.title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
       return normalized.includes(title) || title.includes(normalized);
     });

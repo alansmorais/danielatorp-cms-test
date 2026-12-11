@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - feat/cms-full-workshops
   workflow_dispatch:
 
 permissions:

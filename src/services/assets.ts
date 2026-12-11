@@ -8,6 +8,6 @@ export function getAssetUrl(path: string): string {
     return path;
   }
   const clean = path.startsWith('/') ? path.slice(1) : path;
-  const isGhSubdir = typeof window !== 'undefined' && window.location.pathname.startsWith('/danielatorp');
-  return isGhSubdir ? `/danielatorp/${clean}` : `/${clean}`;
+  const base = import.meta.env.BASE_URL || '/';
+  return `${base.endsWith('/') ? base : `${base}/`}${clean}`;
 }

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { getWorkshopBySlug } from '../data/workshopsData';
+import { useCmsWorkshops } from '../services/cmsWorkshops';
 import { ContactSection } from '../components/ContactSection';
-import { MapPin, Clock, Utensils, Luggage, Users, Award } from 'lucide-react';
+import { MapPin, Clock, Utensils, Luggage, Users, Award, Calendar } from 'lucide-react';
 
 interface WorkshopDetailPageProps {
   onOpenPrivacyModal: () => void;
@@ -12,6 +12,7 @@ export const WorkshopDetailPage: React.FC<WorkshopDetailPageProps> = ({
   onOpenPrivacyModal,
 }) => {
   const { slug } = useParams<{ slug: string }>();
+  const { getWorkshopBySlug, loading } = useCmsWorkshops();
   const workshop = getWorkshopBySlug(slug || '');
   const [registrationOpen, setRegistrationOpen] = useState(false);
   const [participantName, setParticipantName] = useState('');
@@ -19,6 +20,36 @@ export const WorkshopDetailPage: React.FC<WorkshopDetailPageProps> = ({
   const [priceOption, setPriceOption] = useState('standard');
   const [checkoutError, setCheckoutError] = useState('');
   const [checkoutLoading, setCheckoutLoading] = useState(false);
+
+  const hasStripeCheckout = Boolean(
+    workshop &&
+      workshop.source !== 'cms' &&
+      workshop.id !== 'trauma-workshops-ane-daniela'
+  );
+
+  const handlePrimaryRegisterClick = () => {
+    if (!workshop) return;
+    if (workshop.registrationUrl) {
+      window.open(workshop.registrationUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    if (workshop.id === 'trauma-workshops-ane-daniela' || hasStripeCheckout) {
+      setCheckoutError('');
+      setPriceOption(
+        workshop.id === 'lek-med-meg'
+          ? 'level1'
+          : workshop.id === 'kvinneessens-og-livskraft'
+            ? 'samhain'
+            : 'standard'
+      );
+      setRegistrationOpen(true);
+      return;
+    }
+    const contactEl = document.getElementById('kontakt');
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   const priceOptions = workshop?.id === 'lek-med-meg'
     ? [{ value: 'level1', label: 'Nivå 1 · 22.–24.01.2027 · 6 400 NOK' }, { value: 'level2', label: 'Nivå 2 · 29.–31.01.2027 · 7 250 NOK' }]
@@ -54,6 +85,14 @@ export const WorkshopDetailPage: React.FC<WorkshopDetailPageProps> = ({
     }
   };
 
+  if (!workshop && loading) {
+    return (
+      <div className="py-32 px-4 text-center max-w-lg mx-auto text-sm text-neutral-500">
+        Laster workshopdetaljer fra CMS...
+      </div>
+    );
+  }
+
   if (!workshop) {
     return (
       <div className="py-32 px-4 text-center max-w-lg mx-auto">
@@ -64,7 +103,7 @@ export const WorkshopDetailPage: React.FC<WorkshopDetailPageProps> = ({
           Beklager, vi fant ikke workshopen du lette etter.
         </p>
         <Link to="/workshops" className="btn-primary-solid text-xs">
-          Se alle 9 workshops
+          Se alle workshops
         </Link>
       </div>
     );
@@ -86,10 +125,15 @@ export const WorkshopDetailPage: React.FC<WorkshopDetailPageProps> = ({
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-wide text-neutral-900 uppercase mb-3">
             {workshop.title}
           </h1>
-          <p className="text-base sm:text-lg text-neutral-700 leading-relaxed mb-8">
+          <p className="text-base sm:text-lg text-neutral-700 leading-relaxed mb-4">
             {workshop.subtitle}
           </p>
-          <button type="button" onClick={() => { setCheckoutError(''); setPriceOption(workshop.id === 'lek-med-meg' ? 'level1' : workshop.id === 'kvinneessens-og-livskraft' ? 'samhain' : 'standard'); setRegistrationOpen(true); }} className="btn-primary-solid text-xs py-3 px-8">
+          {workshop.date && (
+            <p className="text-sm font-medium text-[#ee5a7a] mb-8">
+              📅 {workshop.date}
+            </p>
+          )}
+          <button type="button" onClick={handlePrimaryRegisterClick} className="btn-primary-solid text-xs py-3 px-8">
             {workshop.id === 'trauma-workshops-ane-daniela' ? 'Betal med Vipps' : 'Meld deg på'}
           </button>
         </div>
@@ -250,11 +294,11 @@ export const WorkshopDetailPage: React.FC<WorkshopDetailPageProps> = ({
               </div>
             )}
 
-            {/* Days program for Lek med meg */}
-            {workshop.daysProgram && (
+            {/* Days program */}
+            {workshop.daysProgram && workshop.daysProgram.length > 0 && (
               <div className="pt-6 space-y-4">
                 <h4 className="text-lg font-medium text-neutral-900 mb-3">
-                  Reisens tre dager:
+                  {workshop.daysProgram.length === 3 ? 'Reisens tre dager:' : 'Program:'}
                 </h4>
                 {workshop.daysProgram.map((d, idx) => (
                   <div key={idx} className="bg-neutral-50 p-4 rounded-lg border border-neutral-100">
@@ -293,6 +337,19 @@ export const WorkshopDetailPage: React.FC<WorkshopDetailPageProps> = ({
             <h4 className="text-xs font-semibold uppercase tracking-wider text-[#ee5a7a] border-b border-neutral-200/80 pb-3">
               Praktisk informasjon
             </h4>
+
+            {/* Date */}
+            {workshop.date && (
+              <div className="flex items-start gap-3">
+                <Calendar className="w-5 h-5 text-[#ee5a7a] shrink-0 mt-0.5" />
+                <div>
+                  <h5 className="text-xs font-medium text-neutral-900 uppercase">Dato</h5>
+                  <p className="text-xs text-neutral-600 mt-0.5 leading-relaxed">
+                    {workshop.date}
+                  </p>
+                </div>
+              </div>
+            )}
 
             {/* Location */}
             <div className="flex items-start gap-3">
@@ -443,14 +500,14 @@ export const WorkshopDetailPage: React.FC<WorkshopDetailPageProps> = ({
             <div className="pt-2">
               <button
                 type="button"
-                onClick={() => {
-                  setCheckoutError('');
-                  setPriceOption(workshop.id === 'lek-med-meg' ? 'level1' : workshop.id === 'kvinneessens-og-livskraft' ? 'samhain' : 'standard');
-                  setRegistrationOpen(true);
-                }}
+                onClick={handlePrimaryRegisterClick}
                 className="btn-primary-solid w-full text-center text-xs py-3 block"
               >
-                {workshop.id === 'trauma-workshops-ane-daniela' ? 'Betal depositum' : 'Meld deg på og betal'}
+                {workshop.id === 'trauma-workshops-ane-daniela'
+                  ? 'Betal depositum'
+                  : hasStripeCheckout
+                    ? 'Meld deg på og betal'
+                    : 'Meld deg på'}
               </button>
             </div>
           </div>

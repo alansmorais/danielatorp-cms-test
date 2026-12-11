@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Calendar, Loader2 } from 'lucide-react';
-import { fetchLiveDates, LiveDateItem, DEFAULT_NO_DATES } from '../services/api';
+import { useCmsWorkshops } from '../services/cmsWorkshops';
 
 interface DynamicDatesBannerProps {
   onSelectDate: (dateText: string, url?: string) => void;
@@ -11,32 +11,8 @@ export const DynamicDatesBanner: React.FC<DynamicDatesBannerProps> = ({
   onSelectDate,
   variant = 'box',
 }) => {
-  const [dates, setDates] = useState<LiveDateItem[]>(DEFAULT_NO_DATES);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    let mounted = true;
-    fetchLiveDates()
-      .then((data) => {
-        if (mounted) {
-          if (data && data.length > 0) {
-            setDates(data);
-          }
-          setLoading(false);
-        }
-      })
-      .catch(() => {
-        if (mounted) {
-          setError(true);
-          setLoading(false);
-        }
-      });
-
-    return () => {
-      mounted = false;
-    };
-  }, []);
+  const { dates, loading } = useCmsWorkshops();
+  const error = false;
 
   if (variant === 'banner') {
     return (
