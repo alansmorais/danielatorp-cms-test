@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Workshop } from '../types';
 import { WORKSHOPS_DATA } from '../data/workshopsData';
-import { DATES_API_URL, DEFAULT_NO_DATES, LiveDateItem } from './api';
+import { DEFAULT_NO_DATES, LiveDateItem } from './api';
 import { getAssetUrl } from './assets';
 
 export type CmsBrand = 'NO' | 'CZ' | 'EN' | 'SHE';
@@ -262,6 +262,11 @@ export function buildDatesFromCms(
   return brand === 'NO' ? DEFAULT_NO_DATES : [];
 }
 
+const GITHUB_CMS_RAW_URL =
+  'https://raw.githubusercontent.com/alansmorais/danielatorp-cms-data/main/data/workshops.json';
+const GITHUB_CMS_PAGES_URL =
+  'https://alansmorais.github.io/danielatorp-cms-data/data/workshops.json';
+
 let cachedPayloadPromise: Promise<{ payload: CmsApiPayload | null; sourceLabel: string }> | null = null;
 
 export async function fetchCmsPayload(forceRefresh = false): Promise<{
@@ -274,50 +279,33 @@ export async function fetchCmsPayload(forceRefresh = false): Promise<{
 
   cachedPayloadPromise = (async () => {
     const configuredUrl = (import.meta.env.VITE_CMS_API_URL || '').trim();
-    const primaryUrl = configuredUrl || DATES_API_URL;
+    const cacheBust = `t=${Math.floor(Date.now() / 30000)}`;
+    const candidates: Array<{ url: string; label: string }> = configuredUrl
+      ? [{ url: configuredUrl, label: 'Configured CMS Feed' }]
+      : [
+          { url: `${GITHUB_CMS_RAW_URL}?${cacheBust}`, label: 'GitHub CMS (Live)' },
+          { url: `${GITHUB_CMS_PAGES_URL}?${cacheBust}`, label: 'GitHub Pages CMS (Live)' },
+        ];
 
-    // 1. Try primary Apps Script URL (if deployed with v2 Code.gs, it includes payload.workshops)
-    try {
-      const res = await fetch(primaryUrl);
-      if (res.ok) {
-        const data = (await res.json()) as CmsApiPayload;
-        if (data && data.workshops && data.version && data.version >= 2) {
-          return { payload: data, sourceLabel: 'Live Apps Script CMS v2' };
-        }
-        // If live Apps Script is still v1 (only dates, no full workshops object),
-        // load our Workshop Database v2 snapshot and merge live v1 dates with v2 full workshops.
-        try {
-          const snapRes = await fetch(getAssetUrl('/cms-v2-snapshot.json'));
-          if (snapRes.ok) {
-            const snap = (await snapRes.json()) as CmsApiPayload;
-            const mergedPayload: CmsApiPayload = {
-              version: 2,
-              updatedAt: snap.updatedAt,
-              workshops: snap.workshops,
-              NO: [...(snap.NO || []), ...(Array.isArray(data.NO) ? data.NO : [])],
-              CZ: [...(snap.CZ || []), ...(Array.isArray(data.CZ) ? data.CZ : [])],
-              EN: [...(snap.EN || []), ...(Array.isArray(data.EN) ? data.EN : [])],
-              SHE: [...(snap.SHE || []), ...(Array.isArray(data.SHE) ? data.SHE : [])],
-            };
-            return {
-              payload: mergedPayload,
-              sourceLabel: 'Workshop Database v2 Snapshot + Live v1 Dates',
-            };
+    for (const candidate of candidates) {
+      try {
+        const res = await fetch(candidate.url);
+        if (res.ok) {
+          const data = (await res.json()) as CmsApiPayload;
+          if (data && data.workshops) {
+            return { payload: data, sourceLabel: candidate.label };
           }
-        } catch {
-          // Fall through to v1 payload
         }
-        return { payload: data, sourceLabel: 'Live Apps Script v1' };
+      } catch {
+        // Try next candidate
       }
-    } catch {
-      // Network unavailable -> try local Workshop Database v2 snapshot
     }
 
     try {
       const snapRes = await fetch(getAssetUrl('/cms-v2-snapshot.json'));
       if (snapRes.ok) {
         const snap = (await snapRes.json()) as CmsApiPayload;
-        return { payload: snap, sourceLabel: 'Workshop Database v2 Snapshot' };
+        return { payload: snap, sourceLabel: 'Local Snapshot Fallback' };
       }
     } catch {
       // Fall back to static defaults

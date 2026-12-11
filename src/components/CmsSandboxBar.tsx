@@ -19,11 +19,19 @@ export const CmsSandboxBar: React.FC = () => {
         <div className="flex items-center gap-2">
           <span className="inline-block w-2 h-2 rounded-full bg-[#2ecc71]" />
           <span className="font-medium tracking-wide uppercase text-[11px] text-neutral-300">
-            CMS v2 Sandbox
+            GitHub CMS Test
           </span>
           <span className="text-neutral-400 hidden sm:inline">
-            · {sourceLabel || 'Loading...'} ({cmsCount} synced from Workshop Database v2)
+            · {sourceLabel || 'Loading...'} ({cmsCount} live from GitHub)
           </span>
+          <a
+            href="https://alansmorais.github.io/danielatorp-cms-data/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#fda4af] hover:underline font-medium ml-1"
+          >
+            Open Live Dashboard ↗
+          </a>
         </div>
 
         <div className="flex items-center gap-1.5 flex-wrap">
